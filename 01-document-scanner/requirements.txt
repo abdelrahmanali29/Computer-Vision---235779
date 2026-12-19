@@ -1,8 +1,8 @@
-numpy==2.0.2
-opencv-python==4.11.0.86
+numpy==2.4.6
+opencv-python==5.1.0.95
 matplotlib==3.10.0
-pandas==2.2.2
-Pillow==11.1.0
+pandas==2.2.3
+Pillow==13.0.0
 pytesseract==0.3.13
-pypdf==5.1.0
+pypdf==7.4.2
 # system package (not pip): tesseract-ocr  ->  apt-get install tesseract-ocr
