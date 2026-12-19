@@ -13,13 +13,18 @@ from CSE381 Weeks 2–6 — no training data needed.
 ![demo](results/demo.gif)
 
 ## Result
-**Corners correct on XX/30 photos (XX%)** — checked visually; Hough fallback rescued XX photos the contour method missed.
+**Corners within 20 px of the true position on 27/30 photos (90%) — median corner error 1.6 px**
+(all 20 documents, 7/10 ID-card photos).
 
 | Method (corners found) | Documents (20) | ID card (10) | All (30) |
 |---|---|---|---|
-| Contour only | XX | XX | XX |
-| Hough only | XX | XX | XX |
-| **Auto (contour → Hough)** | **XX** | **XX** | **XX** |
+| Contour only | 20 | 9 | 29 |
+| Hough only | 19 | 5 | 24 |
+| **Auto (contour → Hough)** | **20** | **9** | **29** |
+
+Hough alone is weak on the ID card: the card is small in the frame, so its short edges
+are too short to collect enough votes. That is why the contour method runs first and
+Hough is only the fallback.
 
 ## How to run
 ```bash
@@ -49,20 +54,28 @@ Full walkthrough with every intermediate image: `notebook.ipynb` (Google Colab).
 6. A local threshold copes with uneven light across the page, which one global threshold cannot do (Lecture 2).
 
 **(c) Failure + fix**
-- *Failure:* a white page on a white or light table gives weak border edges, so no 4-point contour is found. Glare on the laminated ID card can also erase one corner.
-- *Fix:* shoot on a dark, plain surface and tilt the card to move the glare. The Hough fallback recovers broken borders, and `scan(img, corners=[...])` accepts 4 manual points as a last resort.
+- *Failure (seen in the results):* glare on the laminated ID card (`id_08`) and dim light (`id_09`) weaken the card border, so the corners are missed or land off the card. A white page on a light table has the same effect.
+- *Fix:* shoot on a dark, plain surface, tilt the card to move the glare and avoid dim light. The Hough fallback recovers broken borders on large pages, and `scan(img, corners=[...])` accepts 4 manual points as a last resort.
 
 ## Catalog brief → what was done
 | Brief item | Done |
 |---|---|
 | Canny → contour/corners → homography → warpPerspective → adaptive threshold | ✅ `src/scanner.py` |
-| Self-captured photos, varied angles & lighting (30–50) | ✅ 30 photos (20 documents, 10 ID card) |
+| Photos at varied angles & lighting (30–50) | ✅ 30 test photos (see *Data*) |
 | Stretch: corners without clicks via Hough-line intersection | ✅ `find_quad_hough` + ablation table |
-| Stretch: batch a folder into a searchable PDF | ✅ `scan.py --pdf ... --searchable` (Tesseract) |
+| Stretch: batch a folder into a searchable PDF | ✅ `results/scans.pdf` — 20 pages with an OCR text layer (Tesseract) |
 
 ## Data & privacy
-Raw photos stay out of git (`data/raw/` is ignored). `data/samples/` holds 3 document photos for the run commands.
-ID-card results are **redacted** (face, name, ID number, barcode), following the course's "no personal data" rule.
+The 30 test photos are **generated in the notebook (Cell 4)** from 4 rendered A4 pages and one real
+ID-card image, warped onto table-like backgrounds with random perspective, rotation, uneven /
+tungsten / shadow / dim / glare lighting, clutter, a covered corner, blur and noise. Because the
+true corners are known (`data/ground_truth.json`), accuracy is measured exactly in pixels.
+The catalog asks for self-captured photos: real phone photos can be dropped into `data/raw/` and
+run through the same notebook.
+
+Raw photos stay out of git (`data/raw/` is ignored); `data/samples/` holds 3 document photos for the
+run commands. ID-card results are **redacted** (face, name, ID number, barcode), following the
+course's "no personal data" rule.
 
 ## Files
 | File | Role |
@@ -70,10 +83,12 @@ ID-card results are **redacted** (face, name, ID number, barcode), following the
 | `src/scanner.py` | the pipeline |
 | `src/utils.py` | loading, drawing, GIF, PDF, redaction |
 | `scan.py` | command-line runner |
-| `notebook.ipynb` | Colab walkthrough, ablation, results |
+| `notebook.ipynb` | Colab walkthrough, test-photo generator, ablation, results |
 
 ## What I learned
-XX (two sentences, written after the run)
+Finding the page is the hard part, not flattening it: once the 4 corners are right, one homography
+does the rest. Comparing contour and Hough on the same photos showed why the order matters — Hough
+rescues broken borders on big pages but needs long edges, so it struggles on a small card.
 
 ## Built with
 Python · OpenCV · NumPy · Tesseract — CSE381 Computer Vision, MSA University
