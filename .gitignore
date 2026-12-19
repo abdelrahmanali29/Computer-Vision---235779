@@ -1,0 +1,16 @@
+# Python / notebooks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Raw photos and datasets stay out of git (course rule)
+**/data/raw/
+**/datasets/
+*.zip
+
+# Personal data: un-redacted ID outputs are never committed
+**/results/id_*
+
+# OS junk
+.DS_Store
+Thumbs.db
