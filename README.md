@@ -8,7 +8,7 @@ code in `src/`, and a Colab notebook.
 | # | Project | Tier | Main techniques | Key result | Status |
 |---|---|---|---|---|---|
 | 01 | [Document & ID Scanner](01-document-scanner) | 1 | Canny, contours, Hough, homography, adaptive threshold | 27/30 corners within 20 px (median 1.6 px) | ✅ done |
-| 02 | Bubble-Sheet Exam Grader | 1 | homography, adaptive threshold, contours | – | planned |
+| 02 | [Bubble-Sheet Exam Grader](02-bubble-sheet-grader) | 1 | homography, adaptive threshold, contours | 398/400 answers read correctly (99.5%), 0 false flags | ✅ done |
 | 03 | Egyptian Coin Counter & Sorter | 1 | Gaussian blur, HoughCircles, radius binning | – | planned |
 | 04 | Ring-Road Lane Detector | 1 | Canny, ROI mask, HoughLinesP, temporal smoothing | – | planned |
 | 05 | Sports Court Line Detector & Top-Down View | 1 | colour mask, Hough, homography | – | planned |
