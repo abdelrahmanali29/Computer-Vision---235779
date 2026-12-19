@@ -52,10 +52,13 @@ def rectify(img, markers):
 
 
 def binarize(sheet):
-    """Ink = 255. Large block + high C: pen/pencil marks in, paper texture out."""
+    """Ink = 255. MEAN over a 75x75 window, not GAUSSIAN: the Gaussian weights
+    (sigma ~ 8 px) are smaller than a filled bubble (r = 18 px), so the inside of a
+    filled bubble was compared with itself and came out as paper — only the rim
+    survived. A plain mean over 75x75 is dominated by paper, so the whole mark is ink."""
     gray = cv2.GaussianBlur(cv2.cvtColor(sheet, cv2.COLOR_BGR2GRAY), (3, 3), 0)
-    return cv2.adaptiveThreshold(gray, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
-                                 cv2.THRESH_BINARY_INV, 51, 25)
+    return cv2.adaptiveThreshold(gray, 255, cv2.ADAPTIVE_THRESH_MEAN_C,
+                                 cv2.THRESH_BINARY_INV, 75, 25)
 
 
 def detect_bubbles(binary):
