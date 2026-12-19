@@ -1,0 +1,21 @@
+sheet,light,ink,markers,bubbles_found,read_correct,score,true_score,review
+sheet_01,none,pen,True,100,19,14,14,[7]
+sheet_02,uneven,pen,True,100,20,14,14,[]
+sheet_03,shadow,pencil,True,100,20,15,15,"[4, 8]"
+sheet_04,lamp,pen,True,100,20,12,12,[]
+sheet_05,dim,pen,True,100,20,15,15,"[4, 18]"
+sheet_06,none,pencil,True,100,19,12,12,[]
+sheet_07,uneven,pen,True,100,20,14,14,[]
+sheet_08,shadow,pen,True,100,20,8,8,[]
+sheet_09,lamp,pencil,True,100,20,14,14,[8]
+sheet_10,dim,pen,True,100,20,13,13,[]
+sheet_11,none,pen,True,100,20,14,14,[]
+sheet_12,uneven,pencil,True,100,20,9,9,[13]
+sheet_13,shadow,pen,True,100,20,9,9,"[1, 3, 15]"
+sheet_14,lamp,pen,True,100,20,16,16,[12]
+sheet_15,dim,pencil,True,100,20,16,16,[20]
+sheet_16,none,pen,True,100,20,13,13,[]
+sheet_17,uneven,pen,True,100,20,16,16,[]
+sheet_18,shadow,pencil,True,100,20,14,14,[]
+sheet_19,lamp,pen,True,100,20,11,11,[]
+sheet_20,dim,pen,True,100,20,15,15,[10]
