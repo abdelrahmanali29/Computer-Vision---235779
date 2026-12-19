@@ -34,13 +34,18 @@ def find_card(img):
     return None, None
 
 
+CARD_TARGET = 200   # grey level the card is scaled to (fixes colour cast AND exposure)
+
+
 def white_balance(img, card):
-    """White-patch balance: the card is neutral, so scale each channel to make it grey."""
+    """White-patch balance + exposure: the card is a known neutral grey, so scale each
+    channel until the card reads CARD_TARGET. Removes a lamp's colour cast and brightens
+    dim photos, so coin rims are strong enough for HoughCircles' Canny threshold."""
     mask = np.zeros(img.shape[:2], np.uint8)
     cv2.fillConvexPoly(mask, card.astype(np.int32), 255)
     mask = cv2.erode(mask, np.ones((15, 15), np.uint8))
     ref = np.array(cv2.mean(img, mask=mask)[:3])
-    gains = ref.mean() / np.maximum(ref, 1)
+    gains = CARD_TARGET / np.maximum(ref, 1)
     return np.clip(img.astype(np.float32) * gains, 0, 255).astype(np.uint8)
 
 
