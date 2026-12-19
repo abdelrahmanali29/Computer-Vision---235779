@@ -1,0 +1,16 @@
+photo,light,touching,card,ppmm_err_%,true_coins,found,matched,false_det,correct,correct_size_only,true_total,est_total,exact_total
+coins_01,none,False,True,0.44,15,15,15,0,15,14,7.5,7.5,True
+coins_02,uneven,False,True,0.63,13,13,13,0,13,9,9.5,9.5,True
+coins_03,lamp,False,True,0.44,15,15,15,0,15,6,11.5,11.5,True
+coins_04,shadow,False,True,0.7,11,11,11,0,11,9,8.0,8.0,True
+coins_05,dim,False,True,0.51,8,8,8,0,8,7,4.75,4.75,True
+coins_06,none,False,True,0.42,11,11,11,0,11,7,7.5,7.5,True
+coins_07,uneven,False,True,0.55,15,15,15,0,15,10,9.5,9.5,True
+coins_08,lamp,False,True,0.5,14,14,14,0,14,11,7.75,7.75,True
+coins_09,shadow,False,True,0.37,8,8,8,0,8,4,8.0,8.0,True
+coins_10,dim,False,True,0.35,15,15,15,0,15,10,10.0,10.0,True
+coins_11,none,False,True,0.47,8,8,8,0,8,4,6.5,6.5,True
+coins_12,uneven,False,True,0.43,9,9,9,0,9,8,5.5,5.5,True
+coins_13,lamp,True,True,0.53,8,8,8,0,8,7,6.0,6.0,True
+coins_14,shadow,True,True,0.4,7,7,7,0,7,5,4.5,4.5,True
+coins_15,dim,True,True,0.48,8,8,8,0,8,5,5.25,5.25,True
