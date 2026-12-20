@@ -16,16 +16,27 @@ FONT = cv2.FONT_HERSHEY_SIMPLEX
 
 
 def floor_mask(hsv):
-    """Court area = convex hull of the largest saturated region (the painted floor)."""
+    """Court area = largest region with the floor's dominant hue (the painted floor).
+    Stands and crowds are also 'saturated' in places, but spread over all hues."""
+    hue = hsv[..., 0].astype(np.int16)
     s, v = hsv[..., 1], hsv[..., 2]
-    floor = ((s > S_FLOOR) & (v > 30)).astype(np.uint8) * 255
-    floor = cv2.morphologyEx(floor, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))   # bridge the lines
+    sat = (s > 80) & (v > 40)
+    if sat.sum() < 1000:
+        return None
+    hist = np.bincount(hue[sat].ravel(), minlength=180)[:180]
+    hist = np.convolve(np.r_[hist[-5:], hist, hist[:5]], np.ones(11), "valid")   # smooth, hue is circular
+    h0 = int(np.argmax(hist))
+    dh = np.abs(hue - h0)
+    dh = np.minimum(dh, 180 - dh)
+    floor = (sat & (dh < 12)).astype(np.uint8) * 255
+    floor = cv2.morphologyEx(floor, cv2.MORPH_OPEN, np.ones((7, 7), np.uint8))     # drop specks in the stands
+    floor = cv2.morphologyEx(floor, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))  # bridge the white lines
     cnts, _ = cv2.findContours(floor, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     if not cnts:
         return None
     m = np.zeros(s.shape, np.uint8)
     cv2.fillConvexPoly(m, cv2.convexHull(max(cnts, key=cv2.contourArea)), 255)
-    return cv2.dilate(m, np.ones((21, 21), np.uint8))
+    return cv2.erode(m, np.ones((9, 9), np.uint8))    # stay off the floor's outer edge
 
 
 def line_mask(img):
