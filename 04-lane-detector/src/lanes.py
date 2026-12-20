@@ -28,8 +28,10 @@ def edge_map(frame, low=50, high=150):
 
 
 def hough_segments(edges_roi):
+    """Segments as an (N, 4) array of x1, y1, x2, y2. reshape works for both the
+    OpenCV 4 output shape (N, 1, 4) and the OpenCV 5 shape (N, 4)."""
     segs = cv2.HoughLinesP(edges_roi, 1, np.pi / 180, threshold=20, minLineLength=20, maxLineGap=40)
-    return np.zeros((0, 4), int) if segs is None else segs[:, 0, :]
+    return np.zeros((0, 4), int) if segs is None else segs.reshape(-1, 4)
 
 
 def split_and_fit(segs, w):
