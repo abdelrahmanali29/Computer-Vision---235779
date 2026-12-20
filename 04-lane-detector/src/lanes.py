@@ -62,7 +62,7 @@ def split_and_fit(segs, w):
 class LaneDetector:
     """Keeps state between frames: exponential smoothing + hold the last line briefly."""
 
-    def __init__(self, alpha=0.3, hold=10, smooth=True):
+    def __init__(self, alpha=0.6, hold=10, smooth=True):
         self.alpha, self.hold, self.smooth = alpha, hold, smooth
         self.lines, self.missing = {}, {"left": 0, "right": 0}
 
