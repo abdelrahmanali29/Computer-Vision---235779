@@ -12,14 +12,22 @@ CNN — and it runs in real time on a CPU.
 ![demo](results/demo.gif)
 
 ## Result
-**Both lane lines within 15 px in XX% of frames (day) · offset error XX m · departure warnings: precision XX, recall XX**
+**Both lane lines within 15 px in 94% of day frames (91% at night) · lane never lost · offset error 3 cm · departure warnings: precision 0.98–1.00, recall 0.97–0.98**
 
-| Clip | Lines found & correct (smoothing on) | Smoothing off | Offset error (m) | Warning precision / recall |
-|---|---|---|---|---|
-| day | XX | XX | XX | XX |
-| shadows | XX | XX | XX | XX |
-| night | XX | XX | XX | XX |
-| curve | XX | XX | XX | XX |
+| Clip | Lines correct, smoothing on / off | Lane found on / off | Offset error on / off | Warning precision / recall (on) | Jitter on / off (px/frame) |
+|---|---|---|---|---|---|
+| day | **94.0%** / 88.0% | 100% / 94.7% | 0.029 / 0.019 m | 1.00 / 0.97 | 1.34 / 2.33 |
+| shadows | **94.0%** / 86.7% | 100% / 95.3% | 0.030 / 0.020 m | 0.98 / 0.98 | 1.33 / 2.33 |
+| night | **90.7%** / 84.7% | 100% / 92.7% | 0.033 / 0.019 m | 0.98 / 0.97 | 1.15 / 2.01 |
+| curve | **82.7%** / 76.7% | 100% / 86.0% | 0.033 / 0.018 m | 0.99 / 0.98 | 1.06 / 1.86 |
+
+"Lines correct" = both lines within 15 px of the true lines at the near row (0.85 H). Smoothing
+keeps the lane in every frame, raises warning recall (0.78–0.92 → 0.97–0.98) and halves the jitter;
+the price is a slightly larger offset error (~1 cm), because a smoothed line always lags a moving
+one. The offset over time for every clip is in `results/offset_plot.png`.
+
+*Honest note:* the clips are rendered (see *Data*), and the smoothing strength was chosen after
+seeing these clips (see *Failure + fix*).
 
 ## How to run
 ```bash
@@ -38,7 +46,7 @@ Full walkthrough: `notebook.ipynb` (Google Colab).
 3. `HoughLinesP` (ρ = 1 px, θ = 1°, 20 votes, min length 20 px, max gap 40 px)
 4. Slope filter 0.4 < |slope| < 5; left = negative slope in the left half, right = positive slope in the right half
 5. Length-weighted least-squares fit x = a·y + b per side
-6. Temporal smoothing: exponential average (α = 0.3); keep the last line for up to 10 missed frames
+6. Temporal smoothing: exponential average (α = 0.6); keep the last line for up to 10 missed frames
 7. Offset = (image centre − lane centre) / lane width in px × 3.6 m at the bottom row → warning if |offset| > 0.5 m
 
 **(b) Why each stage**
@@ -47,42 +55,8 @@ Full walkthrough: `notebook.ipynb` (Google Colab).
 3. Hough voting tolerates gaps in dashed lines, clutter and outliers (Lecture 4).
 4. In the image the left line leans one way and the right line the other; bridge shadows are near-horizontal and vehicle edges near-vertical, so the slope band rejects both.
 5. Fitting x as a function of y stays well-defined for steep lines, and long segments are more trustworthy than short ones.
-6. A single bad frame (dashes missing, a shadow) should not make the lines jump: smoothing and holding give stable output.
-7. The lane width is known (≈ 3.6 m), so the image needs no camera calibration to turn pixels into metres at the bottom row.
+6. Gaps between dashes or a dark frame should not make the lines vanish or jump: holding and smoothing give stable output.
+7. The lane width is known (≈ 3.6 m), so pixels become metres at the bottom row without camera calibration.
 
 **(c) Failure + fix**
-- *Failure:* XX (filled in from the results)
-- *Fix:* XX
-
-## Catalog brief → what was done
-| Brief item | Done |
-|---|---|
-| grayscale + blur → Canny → trapezoid ROI → HoughLinesP | ✅ `edge_map`, `roi_mask`, `hough_segments` |
-| slope-based left/right separation | ✅ `split_and_fit` |
-| temporal smoothing across frames | ✅ `LaneDetector` (EMA + hold) + on/off ablation |
-| Dashcam-style driving clips | ✅ 4 clips (see *Data*) |
-| Stretch: lane-departure warning (distance from lane centre) | ✅ offset in metres + warning, precision/recall vs truth |
-| Stretch: robustness across day/night clips | ✅ per-clip table (day, shadows, night, curve) |
-
-## Data
-The 4 clips (10 s, 15 fps, 960×540) are **rendered** (`src/road.py`) with a pinhole camera 1.3 m
-above a 3-lane road (x = f·X/Z, Lecture 1): solid edge line, dashed lane lines, asphalt texture,
-a car ahead, and our car weaving ±0.95 m inside its lane so real departures happen. Clips: **day**,
-**shadows** (bridge shadows across the road), **night** (headlights only) and **curve** (to show the
-straight-line model's limit). Because the camera and road are known, the true line positions and
-offset are known for every frame. The catalog suggests own footage or a public dataset: any
-real dashcam `.mp4` runs with the same command (the ROI may need adjusting to the camera).
-
-## Files
-| File | Role |
-|---|---|
-| `src/lanes.py` | the lane-detection pipeline + departure warning |
-| `src/road.py` | dashcam clip renderer with ground truth |
-| `detect.py` | command-line detector (video in → annotated video + CSV out) |
-| `notebook.ipynb` | Colab walkthrough, evaluation, ablation |
-
-## What I learned
-XX
-
-## Built with
-Python · OpenCV · NumPy — CSE381 Computer Vision, MSA University
+- *Failure (seen in the first run):* with strong smoothing (α =
