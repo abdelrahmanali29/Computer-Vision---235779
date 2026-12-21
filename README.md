@@ -15,8 +15,7 @@ code in `src/`, and a Colab notebook.
 | 06 | [Landmark & Campus Panorama Stitcher](06-panorama-stitcher) | 1 | SIFT/ORB, ratio test, RANSAC, multi-band blending | 3- and 5-photo series stitched (order auto-found), error 2.56 / 0.34 px, SIFT AUC 0.977 | ✅ done |
 | 07 | [Multi-Exposure HDR Fusion](07-hdr-fusion) | 2 | Debevec response, weighted merge, ghost removal, Reinhard tone-mapping | 125,000:1 scene merged to 0.03–0.06 stops error; ghost error cut 5× | ✅ done |
 | 08 | [Pilgrim ID & Luggage-Tag Rectifier](08-id-tag-rectifier) | 2 | homography, white balance, CLAHE, local threshold, Tesseract OCR | 16/16 cards rectified; OCR error 0.48 → 0.175, names read 31% → 88% | ✅ done |
-| 09 | Fruit & Produce Sizer | 2 | camera calibration, segmentation, metric measurement | – | planned |
-| 10 | Crop Leaf-Disease Classifier | 3 | kNN baseline, MobileNetV2 transfer learning | – | planned |
+| 09 | [Fruit & Produce Sizer](09-fruit-sizer) | 2 | chessboard calibration, solvePnP, Otsu segmentation, plane back-projection | calibration RMS 0.09 px; 61/61 fruits sized to 1.3 mm (2.0 %) mean error; ripeness 20/20 | ✅ done || 10 | Crop Leaf-Disease Classifier | 3 | kNN baseline, MobileNetV2 transfer learning | – | planned |
 
 ## Repo rules followed
 README per project · exact versions in `requirements.txt` · `.gitignore` (no datasets/caches) ·
