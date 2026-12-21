@@ -12,7 +12,7 @@ code in `src/`, and a Colab notebook.
 | 03 | [Egyptian Coin Counter & Sorter](03-coin-counter) | 1 | reference card scale, HoughCircles, HSV colour check | exact total on 15/15 photos, 165/165 coins sorted (size only: 70%) | ✅ done |
 | 04 | [Ring-Road Lane Detector](04-lane-detector) | 1 | Canny, trapezoid ROI, HoughLinesP, slope split, temporal smoothing | lines correct in 83–94% of frames, departure-warning recall 0.97–0.98 | ✅ done |
 | 05 | [Sports Court Line Detector & Top-Down View](05-court-line-detector) | 1 | HSV segmentation, HoughLines, template matching, homography | court matched 12/12, corner error 0.48 px, players within 3.3 cm | ✅ done |
-| 06 | Landmark & Campus Panorama Stitcher | 1 | SIFT/ORB, ratio test, RANSAC, multi-band blending | – | in progress |
+| 06 | [Landmark & Campus Panorama Stitcher](06-panorama-stitcher) | 1 | SIFT/ORB, ratio test, RANSAC, multi-band blending | 3- and 5-photo series stitched (order auto-found), error 2.56 / 0.34 px, SIFT AUC 0.977 | ✅ done |
 | 07 | Multi-Exposure HDR Fusion | 2 | linearization, weighted merge, tone mapping | – | planned |
 | 08 | ID & Luggage-Tag Rectifier | 2 | homography, white balance, CLAHE, OCR | – | planned |
 | 09 | Fruit & Produce Sizer | 2 | camera calibration, segmentation, metric measurement | – | planned |
