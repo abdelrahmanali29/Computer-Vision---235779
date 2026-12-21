@@ -1,0 +1,81 @@
+photo,kind,light,stage,card_found,corner_err_px,cer,number_read,name_read
+id_01,id,shadow,raw photo,True,1.64,0.705,False,False
+id_01,id,shadow,rectified,True,1.64,0.75,False,False
+id_01,id,shadow,+ white balance,True,1.64,0.696,False,False
+id_01,id,shadow,+ CLAHE,True,1.64,0.696,False,False
+id_01,id,shadow,+ binarization,True,1.64,0.152,True,True
+tag_02,tag,shadow,raw photo,True,2.13,1.0,False,False
+tag_02,tag,shadow,rectified,True,2.13,1.0,False,False
+tag_02,tag,shadow,+ white balance,True,2.13,1.0,False,False
+tag_02,tag,shadow,+ CLAHE,True,2.13,1.0,False,False
+tag_02,tag,shadow,+ binarization,True,2.13,0.023,True,True
+id_03,id,glare,raw photo,True,1.64,0.318,False,False
+id_03,id,glare,rectified,True,1.64,0.091,True,True
+id_03,id,glare,+ white balance,True,1.64,0.091,True,True
+id_03,id,glare,+ CLAHE,True,1.64,0.091,True,True
+id_03,id,glare,+ binarization,True,1.64,0.036,True,True
+tag_04,tag,glare,raw photo,True,1.97,0.364,False,True
+tag_04,tag,glare,rectified,True,1.97,0.307,False,True
+tag_04,tag,glare,+ white balance,True,1.97,0.307,False,True
+tag_04,tag,glare,+ CLAHE,True,1.97,0.295,False,True
+tag_04,tag,glare,+ binarization,True,1.97,0.125,False,True
+id_05,id,mixed,raw photo,True,2.06,0.902,False,False
+id_05,id,mixed,rectified,True,2.06,0.902,False,False
+id_05,id,mixed,+ white balance,True,2.06,0.902,False,False
+id_05,id,mixed,+ CLAHE,True,2.06,0.929,False,False
+id_05,id,mixed,+ binarization,True,2.06,0.08,True,True
+tag_06,tag,mixed,raw photo,True,1.97,0.391,False,False
+tag_06,tag,mixed,rectified,True,1.97,0.0,True,True
+tag_06,tag,mixed,+ white balance,True,1.97,0.0,True,True
+tag_06,tag,mixed,+ CLAHE,True,1.97,0.0,True,True
+tag_06,tag,mixed,+ binarization,True,1.97,0.149,True,True
+id_07,id,dim,raw photo,True,2.11,0.357,False,False
+id_07,id,dim,rectified,True,2.11,0.08,True,True
+id_07,id,dim,+ white balance,True,2.11,0.098,True,True
+id_07,id,dim,+ CLAHE,True,2.11,0.241,True,True
+id_07,id,dim,+ binarization,True,2.11,0.268,False,True
+tag_08,tag,dim,raw photo,True,1.94,0.539,True,False
+tag_08,tag,dim,rectified,True,1.94,0.337,True,True
+tag_08,tag,dim,+ white balance,True,1.94,0.292,True,True
+tag_08,tag,dim,+ CLAHE,True,1.94,0.247,True,True
+tag_08,tag,dim,+ binarization,True,1.94,0.506,True,False
+id_09,id,shadow,raw photo,True,1.79,0.955,False,False
+id_09,id,shadow,rectified,True,1.79,0.873,False,False
+id_09,id,shadow,+ white balance,True,1.79,0.873,False,False
+id_09,id,shadow,+ CLAHE,True,1.79,0.918,False,False
+id_09,id,shadow,+ binarization,True,1.79,0.091,True,True
+tag_10,tag,shadow,raw photo,True,1.63,0.024,True,True
+tag_10,tag,shadow,rectified,True,1.63,0.035,True,True
+tag_10,tag,shadow,+ white balance,True,1.63,0.035,True,True
+tag_10,tag,shadow,+ CLAHE,True,1.63,0.024,True,True
+tag_10,tag,shadow,+ binarization,True,1.63,0.035,True,True
+id_11,id,glare,raw photo,True,1.38,0.136,False,True
+id_11,id,glare,rectified,True,1.38,0.082,False,True
+id_11,id,glare,+ white balance,True,1.38,0.091,False,True
+id_11,id,glare,+ CLAHE,True,1.38,0.082,False,True
+id_11,id,glare,+ binarization,True,1.38,0.1,False,True
+tag_12,tag,glare,raw photo,True,2.22,0.023,True,True
+tag_12,tag,glare,rectified,True,2.22,0.221,True,True
+tag_12,tag,glare,+ white balance,True,2.22,0.221,True,True
+tag_12,tag,glare,+ CLAHE,True,2.22,0.221,True,True
+tag_12,tag,glare,+ binarization,True,2.22,0.012,True,True
+id_13,id,mixed,raw photo,True,1.71,0.692,False,False
+id_13,id,mixed,rectified,True,1.71,0.486,False,True
+id_13,id,mixed,+ white balance,True,1.71,0.523,False,True
+id_13,id,mixed,+ CLAHE,True,1.71,0.505,False,True
+id_13,id,mixed,+ binarization,True,1.71,0.131,False,True
+tag_14,tag,mixed,raw photo,True,2.35,0.839,False,False
+tag_14,tag,mixed,rectified,True,2.35,0.115,True,True
+tag_14,tag,mixed,+ white balance,True,2.35,0.115,True,True
+tag_14,tag,mixed,+ CLAHE,True,2.35,0.115,True,True
+tag_14,tag,mixed,+ binarization,True,2.35,0.046,True,True
+id_15,id,dim,raw photo,True,1.71,0.027,True,True
+id_15,id,dim,rectified,True,1.71,0.177,True,True
+id_15,id,dim,+ white balance,True,1.71,0.15,True,True
+id_15,id,dim,+ CLAHE,True,1.71,0.08,True,True
+id_15,id,dim,+ binarization,True,1.71,0.239,False,True
+tag_16,tag,dim,raw photo,True,2.03,0.419,False,False
+tag_16,tag,dim,rectified,True,2.03,0.395,True,True
+tag_16,tag,dim,+ white balance,True,2.03,0.233,True,True
+tag_16,tag,dim,+ CLAHE,True,2.03,0.337,True,True
+tag_16,tag,dim,+ binarization,True,2.03,0.814,False,False

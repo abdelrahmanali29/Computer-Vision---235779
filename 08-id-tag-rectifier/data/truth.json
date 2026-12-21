@@ -1,0 +1,538 @@
+{
+ "id_01": {
+  "kind": "id",
+  "light": "shadow",
+  "corners": [
+   [
+    182.01947021484375,
+    246.17913818359375
+   ],
+   [
+    980.4183959960938,
+    246.95181274414062
+   ],
+   [
+    907.139892578125,
+    750.642333984375
+   ],
+   [
+    254.32290649414062,
+    750.0105590820312
+   ]
+  ],
+  "lines": [
+   "PILGRIM CARD HAJJ 2026",
+   "NAME: SARA ABDELAZIZ",
+   "PASSPORT: A3110552",
+   "GROUP: 59 BUS: 4",
+   "NATIONALITY: EGYPT",
+   "CAMP: MINA 32"
+  ],
+  "key": {
+   "number": "A3110552",
+   "name": "SARA ABDELAZIZ"
+  }
+ },
+ "tag_02": {
+  "kind": "tag",
+  "light": "shadow",
+  "corners": [
+   [
+    210.1348876953125,
+    338.0451965332031
+   ],
+   [
+    911.22216796875,
+    229.50921630859375
+   ],
+   [
+    945.3150634765625,
+    654.9652099609375
+   ],
+   [
+    306.28515625,
+    753.8939819335938
+   ]
+  ],
+  "lines": [
+   "HAJJ LUGGAGE TAG",
+   "NAME: SARA ABDELAZIZ",
+   "FLIGHT: MS 507",
+   "HOTEL: AL SAFWA 520",
+   "TAG NO: 8278266"
+  ],
+  "key": {
+   "number": "8278266",
+   "name": "SARA ABDELAZIZ"
+  }
+ },
+ "id_03": {
+  "kind": "id",
+  "light": "glare",
+  "corners": [
+   [
+    354.4781799316406,
+    244.19036865234375
+   ],
+   [
+    970.2939453125,
+    350.14306640625
+   ],
+   [
+    948.8377685546875,
+    821.8514404296875
+   ],
+   [
+    217.05001831054688,
+    695.9454345703125
+   ]
+  ],
+  "lines": [
+   "PILGRIM CARD HAJJ 2026",
+   "NAME: IBRAHIM GOMAA",
+   "PASSPORT: A9836827",
+   "GROUP: 6 BUS: 4",
+   "NATIONALITY: EGYPT",
+   "CAMP: MINA 73"
+  ],
+  "key": {
+   "number": "A9836827",
+   "name": "IBRAHIM GOMAA"
+  }
+ },
+ "tag_04": {
+  "kind": "tag",
+  "light": "glare",
+  "corners": [
+   [
+    323.8172607421875,
+    156.12496948242188
+   ],
+   [
+    1054.519287109375,
+    292.1993408203125
+   ],
+   [
+    1003.5301513671875,
+    785.3450927734375
+   ],
+   [
+    193.87326049804688,
+    634.5673828125
+   ]
+  ],
+  "lines": [
+   "HAJJ LUGGAGE TAG",
+   "NAME: MOHAMED HASSAN",
+   "FLIGHT: MS 252",
+   "HOTEL: AL SAFWA 629",
+   "TAG NO: 9823648"
+  ],
+  "key": {
+   "number": "9823648",
+   "name": "MOHAMED HASSAN"
+  }
+ },
+ "id_05": {
+  "kind": "id",
+  "light": "mixed",
+  "corners": [
+   [
+    268.0962219238281,
+    215.7997589111328
+   ],
+   [
+    934.4071044921875,
+    180.04989624023438
+   ],
+   [
+    1040.311767578125,
+    694.788818359375
+   ],
+   [
+    217.87606811523438,
+    738.9153442382812
+   ]
+  ],
+  "lines": [
+   "PILGRIM CARD HAJJ 2026",
+   "NAME: AHMED SOLIMAN",
+   "PASSPORT: A2473542",
+   "GROUP: 28 BUS: 17",
+   "NATIONALITY: EGYPT",
+   "CAMP: MINA 37"
+  ],
+  "key": {
+   "number": "A2473542",
+   "name": "AHMED SOLIMAN"
+  }
+ },
+ "tag_06": {
+  "kind": "tag",
+  "light": "mixed",
+  "corners": [
+   [
+    383.51739501953125,
+    236.93350219726562
+   ],
+   [
+    1021.188232421875,
+    359.7961730957031
+   ],
+   [
+    992.32568359375,
+    823.6541137695312
+   ],
+   [
+    237.96502685546875,
+    678.308349609375
+   ]
+  ],
+  "lines": [
+   "HAJJ LUGGAGE TAG",
+   "NAME: AISHA ELMASRY",
+   "FLIGHT: MS 151",
+   "HOTEL: AL SAFWA 608",
+   "TAG NO: 3845173"
+  ],
+  "key": {
+   "number": "3845173",
+   "name": "AISHA ELMASRY"
+  }
+ },
+ "id_07": {
+  "kind": "id",
+  "light": "dim",
+  "corners": [
+   [
+    317.1083679199219,
+    174.59323120117188
+   ],
+   [
+    1103.7252197265625,
+    393.23284912109375
+   ],
+   [
+    1025.6690673828125,
+    781.01318359375
+   ],
+   [
+    215.72122192382812,
+    678.2806396484375
+   ]
+  ],
+  "lines": [
+   "PILGRIM CARD HAJJ 2026",
+   "NAME: MARIAM ELMASRY",
+   "PASSPORT: A9259631",
+   "GROUP: 10 BUS: 8",
+   "NATIONALITY: EGYPT",
+   "CAMP: MINA 40"
+  ],
+  "key": {
+   "number": "A9259631",
+   "name": "MARIAM ELMASRY"
+  }
+ },
+ "tag_08": {
+  "kind": "tag",
+  "light": "dim",
+  "corners": [
+   [
+    256.405029296875,
+    295.9921875
+   ],
+   [
+    865.2379150390625,
+    171.8807373046875
+   ],
+   [
+    991.5398559570312,
+    578.6673583984375
+   ],
+   [
+    299.41241455078125,
+    719.7584838867188
+   ]
+  ],
+  "lines": [
+   "HAJJ LUGGAGE TAG",
+   "NAME: YOUSSEF ELMASRY",
+   "FLIGHT: MS 579",
+   "HOTEL: AL SAFWA 906",
+   "TAG NO: 6660574"
+  ],
+  "key": {
+   "number": "6660574",
+   "name": "YOUSSEF ELMASRY"
+  }
+ },
+ "id_09": {
+  "kind": "id",
+  "light": "shadow",
+  "corners": [
+   [
+    258.48748779296875,
+    278.0816650390625
+   ],
+   [
+    914.5946655273438,
+    129.52008056640625
+   ],
+   [
+    1077.17626953125,
+    598.94580078125
+   ],
+   [
+    313.9793395996094,
+    771.755615234375
+   ]
+  ],
+  "lines": [
+   "PILGRIM CARD HAJJ 2026",
+   "NAME: MARIAM GOMAA",
+   "PASSPORT: A3095899",
+   "GROUP: 14 BUS: 6",
+   "NATIONALITY: EGYPT",
+   "CAMP: MINA 40"
+  ],
+  "key": {
+   "number": "A3095899",
+   "name": "MARIAM GOMAA"
+  }
+ },
+ "tag_10": {
+  "kind": "tag",
+  "light": "shadow",
+  "corners": [
+   [
+    377.67657470703125,
+    300.454833984375
+   ],
+   [
+    900.2196655273438,
+    234.2696990966797
+   ],
+   [
+    1020.7838134765625,
+    623.1284790039062
+   ],
+   [
+    357.8697814941406,
+    707.0928955078125
+   ]
+  ],
+  "lines": [
+   "HAJJ LUGGAGE TAG",
+   "NAME: OMAR HASSAN",
+   "FLIGHT: MS 934",
+   "HOTEL: AL SAFWA 721",
+   "TAG NO: 2336843"
+  ],
+  "key": {
+   "number": "2336843",
+   "name": "OMAR HASSAN"
+  }
+ },
+ "id_11": {
+  "kind": "id",
+  "light": "glare",
+  "corners": [
+   [
+    308.4089050292969,
+    239.37478637695312
+   ],
+   [
+    971.8901977539062,
+    240.7925262451172
+   ],
+   [
+    989.6145629882812,
+    587.8754272460938
+   ],
+   [
+    329.7291564941406,
+    656.8731689453125
+   ]
+  ],
+  "lines": [
+   "PILGRIM CARD HAJJ 2026",
+   "NAME: OMAR MAHMOUD",
+   "PASSPORT: A9286047",
+   "GROUP: 22 BUS: 5",
+   "NATIONALITY: EGYPT",
+   "CAMP: MINA 30"
+  ],
+  "key": {
+   "number": "A9286047",
+   "name": "OMAR MAHMOUD"
+  }
+ },
+ "tag_12": {
+  "kind": "tag",
+  "light": "glare",
+  "corners": [
+   [
+    252.76809692382812,
+    279.8173522949219
+   ],
+   [
+    976.1640625,
+    279.7054138183594
+   ],
+   [
+    954.4764404296875,
+    712.6532592773438
+   ],
+   [
+    234.71298217773438,
+    640.2490234375
+   ]
+  ],
+  "lines": [
+   "HAJJ LUGGAGE TAG",
+   "NAME: AHMED GOMAA",
+   "FLIGHT: MS 598",
+   "HOTEL: AL SAFWA 1738",
+   "TAG NO: 2480100"
+  ],
+  "key": {
+   "number": "2480100",
+   "name": "AHMED GOMAA"
+  }
+ },
+ "id_13": {
+  "kind": "id",
+  "light": "mixed",
+  "corners": [
+   [
+    266.58203125,
+    348.4296875
+   ],
+   [
+    874.3156127929688,
+    216.86444091796875
+   ],
+   [
+    1036.377197265625,
+    665.23095703125
+   ],
+   [
+    304.4693603515625,
+    823.6780395507812
+   ]
+  ],
+  "lines": [
+   "PILGRIM CARD HAJJ 2026",
+   "NAME: NOUR FARAG",
+   "PASSPORT: A8319302",
+   "GROUP: 47 BUS: 9",
+   "NATIONALITY: EGYPT",
+   "CAMP: MINA 6"
+  ],
+  "key": {
+   "number": "A8319302",
+   "name": "NOUR FARAG"
+  }
+ },
+ "tag_14": {
+  "kind": "tag",
+  "light": "mixed",
+  "corners": [
+   [
+    197.79177856445312,
+    357.6855773925781
+   ],
+   [
+    903.30029296875,
+    222.89395141601562
+   ],
+   [
+    988.076171875,
+    577.8626708984375
+   ],
+   [
+    297.7970275878906,
+    776.4219360351562
+   ]
+  ],
+  "lines": [
+   "HAJJ LUGGAGE TAG",
+   "NAME: HASSAN FARAG",
+   "FLIGHT: MS 156",
+   "HOTEL: AL SAFWA 1051",
+   "TAG NO: 7783243"
+  ],
+  "key": {
+   "number": "7783243",
+   "name": "HASSAN FARAG"
+  }
+ },
+ "id_15": {
+  "kind": "id",
+  "light": "dim",
+  "corners": [
+   [
+    319.8252258300781,
+    272.2373962402344
+   ],
+   [
+    997.7222900390625,
+    216.62869262695312
+   ],
+   [
+    1086.3775634765625,
+    701.6331787109375
+   ],
+   [
+    311.394287109375,
+    765.2059326171875
+   ]
+  ],
+  "lines": [
+   "PILGRIM CARD HAJJ 2026",
+   "NAME: IBRAHIM SOLIMAN",
+   "PASSPORT: A7250109",
+   "GROUP: 34 BUS: 2",
+   "NATIONALITY: EGYPT",
+   "CAMP: MINA 41"
+  ],
+  "key": {
+   "number": "A7250109",
+   "name": "IBRAHIM SOLIMAN"
+  }
+ },
+ "tag_16": {
+  "kind": "tag",
+  "light": "dim",
+  "corners": [
+   [
+    379.810791015625,
+    285.33544921875
+   ],
+   [
+    1074.68603515625,
+    407.74114990234375
+   ],
+   [
+    975.0126953125,
+    818.29833984375
+   ],
+   [
+    301.36407470703125,
+    608.4595947265625
+   ]
+  ],
+  "lines": [
+   "HAJJ LUGGAGE TAG",
+   "NAME: HASSAN FARAG",
+   "FLIGHT: MS 951",
+   "HOTEL: AL SAFWA 596",
+   "TAG NO: 7612974"
+  ],
+  "key": {
+   "number": "7612974",
+   "name": "HASSAN FARAG"
+  }
+ }
+}
