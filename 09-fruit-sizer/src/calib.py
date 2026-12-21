@@ -38,7 +38,7 @@ def calibrate(images, pattern=(9, 6), square=25.0, flags=cv2.CALIB_FIX_K3):
     if len(pts) < 3:
         raise RuntimeError(f"only {len(pts)} chessboards found - need at least 3")
     h, w = images[0][1].shape[:2]
-    rms, K, dist, rvecs, tvecs = cv2.calibrateCamera(obj, pts, (w, h), None, None)
+    rms, K, dist, rvecs, tvecs = cv2.calibrateCamera(obj, pts, (w, h), None, None, flags=flags)
     per_view = []
     for o, p, r, t in zip(obj, pts, rvecs, tvecs):
         proj, _ = cv2.projectPoints(o, r, t, K, dist)
