@@ -9,25 +9,33 @@ import numpy as np
 
 from src import court as C
 
-MIN_FIT = 0.6    # accept a match only if >= 60 % of template points land on white pixels
+MIN_FIT = 0.85   # accept a match only if >= 85 % of template points land on white pixels
 FONT = cv2.FONT_HERSHEY_SIMPLEX
 
 
 def floor_mask(hsv):
-    """Court area = largest region with the floor's dominant hue (the painted floor).
-    Stands and crowds are also 'saturated' in places, but spread over all hues."""
+    """Court area. The floor's colour (dominant hue) and brightness are measured in the image
+    centre, where the court always is; then the largest region with that hue and at least
+    half that brightness is kept. Stands can look 'saturated' under a warm lamp, but they
+    are darker than the floor (and usually a different hue)."""
     hue = hsv[..., 0].astype(np.int16)
     s, v = hsv[..., 1], hsv[..., 2]
-    sat = (s > 80) & (v > 40)
-    if sat.sum() < 1000:
+    h, w = s.shape
+    band = (slice(int(0.45 * h), int(0.60 * h)), slice(int(0.2 * w), int(0.8 * w)))
+    sat_c = s[band] > 80
+    if sat_c.sum() < 500:
         return None
-    hist = np.bincount(hue[sat].ravel(), minlength=180)[:180]
+    hist = np.bincount(hue[band][sat_c].ravel(), minlength=180)[:180]
     hist = np.convolve(np.r_[hist[-5:], hist, hist[:5]], np.ones(11), "valid")   # smooth, hue is circular
     h0 = int(np.argmax(hist))
     dh = np.abs(hue - h0)
     dh = np.minimum(dh, 180 - dh)
-    floor = (sat & (dh < 12)).astype(np.uint8) * 255
-    floor = cv2.morphologyEx(floor, cv2.MORPH_OPEN, np.ones((7, 7), np.uint8))     # drop specks in the stands
+    ref = v[band][sat_c & (dh[band] < 12)]
+    if ref.size == 0:
+        return None
+    ref_v = float(np.median(ref))
+    floor = ((s > 80) & (dh < 12) & (v > 0.5 * ref_v)).astype(np.uint8) * 255
+    floor = cv2.morphologyEx(floor, cv2.MORPH_OPEN, np.ones((7, 7), np.uint8))     # drop specks
     floor = cv2.morphologyEx(floor, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))  # bridge the white lines
     cnts, _ = cv2.findContours(floor, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     if not cnts:
