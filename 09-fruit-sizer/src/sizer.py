@@ -29,20 +29,37 @@ def card_pose(img, K, dist, pattern=CARD, square=CARD_SQ):
 
 
 def segment(img, min_area=MIN_AREA):
-    """Produce = strongly coloured; table and card are not. Otsu on HSV saturation."""
-    s = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)[:, :, 1]
-    s = cv2.GaussianBlur(s, (5, 5), 0)
-    thr, mask = cv2.threshold(s, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
-    mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))
-    mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
+    """Produce = more saturated than the table. Candidates from a low cut (Otsu, capped at table + 40),
+    then each outline is redrawn half-way between the table's and that fruit's own saturation."""
+    s = cv2.GaussianBlur(cv2.cvtColor(img, cv2.COLOR_BGR2HSV)[:, :, 1], (5, 5), 0)
+    otsu, _ = cv2.threshold(s, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    table = float(np.median(s))                      # the table covers most of the photo
+    thr = min(otsu, table + 40)
+    k5 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
+    k9 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))
+    mask = ((s > thr) * 255).astype(np.uint8)
+    mask = cv2.morphologyEx(cv2.morphologyEx(mask, cv2.MORPH_OPEN, k5), cv2.MORPH_CLOSE, k9)
     cnts, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
     h, w = mask.shape
-    keep = []
+    keep, out = [], np.zeros_like(mask)
     for c in cnts:
         x, y, bw, bh = cv2.boundingRect(c)
-        if cv2.contourArea(c) >= min_area and x > 1 and y > 1 and x + bw < w - 1 and y + bh < h - 1:
-            keep.append(c)
-    return keep, mask, thr
+        if cv2.contourArea(c) < min_area or x <= 1 or y <= 1 or x + bw >= w - 1 or y + bh >= h - 1:
+            continue
+        blob = np.zeros_like(mask)
+        cv2.drawContours(blob, [c], -1, 255, -1)
+        inner = cv2.erode(blob, np.ones((9, 9), np.uint8)) > 0
+        level = float(np.median(s[inner])) if inner.any() else float(np.median(s[blob > 0]))
+        cut = (table + level) / 2                    # edge of a blurred step = half-way
+        region = cv2.dilate(blob, np.ones((21, 21), np.uint8)) > 0
+        sub = (((s > cut) & region) * 255).astype(np.uint8)
+        sub = cv2.morphologyEx(sub, cv2.MORPH_CLOSE, k9)
+        cs, _ = cv2.findContours(sub, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+        if cs:
+            best = max(cs, key=cv2.contourArea)
+            keep.append(best)
+            cv2.drawContours(out, [best], -1, 255, -1)
+    return keep, out, thr
 
 
 def backproject(pts, K, dist, pose, height=0.0):
