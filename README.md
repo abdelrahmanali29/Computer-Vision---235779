@@ -13,7 +13,7 @@ code in `src/`, and a Colab notebook.
 | 04 | [Ring-Road Lane Detector](04-lane-detector) | 1 | Canny, trapezoid ROI, HoughLinesP, slope split, temporal smoothing | lines correct in 83–94% of frames, departure-warning recall 0.97–0.98 | ✅ done |
 | 05 | [Sports Court Line Detector & Top-Down View](05-court-line-detector) | 1 | HSV segmentation, HoughLines, template matching, homography | court matched 12/12, corner error 0.48 px, players within 3.3 cm | ✅ done |
 | 06 | [Landmark & Campus Panorama Stitcher](06-panorama-stitcher) | 1 | SIFT/ORB, ratio test, RANSAC, multi-band blending | 3- and 5-photo series stitched (order auto-found), error 2.56 / 0.34 px, SIFT AUC 0.977 | ✅ done |
-| 07 | Multi-Exposure HDR Fusion | 2 | linearization, weighted merge, tone mapping | – | planned |
+| 07 | [Multi-Exposure HDR Fusion](07-hdr-fusion) | 2 | Debevec response, weighted merge, ghost removal, Reinhard tone-mapping | 125,000:1 scene merged to 0.03–0.06 stops error; ghost error cut 5× | ✅ done |
 | 08 | ID & Luggage-Tag Rectifier | 2 | homography, white balance, CLAHE, OCR | – | planned |
 | 09 | Fruit & Produce Sizer | 2 | camera calibration, segmentation, metric measurement | – | planned |
 | 10 | Crop Leaf-Disease Classifier | 3 | kNN baseline, MobileNetV2 transfer learning | – | planned |
