@@ -40,12 +40,15 @@ def floor_mask(hsv):
 def line_mask(img):
     """White line pixels: the DARKEST channel is clearly brighter than its local average.
     White is bright in B, G and R; floor paint is dark in at least one. Unlike saturation,
-    this survives JPEG chroma subsampling and coloured light."""
+    this survives JPEG chroma subsampling and coloured light. The image is first scaled so
+    the floor always has the same brightness (exposure normalisation), so dim photos keep
+    enough line contrast."""
     hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
     fm = floor_mask(hsv)
     if fm is None:
         return None
-    white = img.min(axis=2).astype(np.float32)
+    floor_v = float(np.median(hsv[..., 2][fm > 0]))
+    white = img.min(axis=2).astype(np.float32) * (160.0 / max(floor_v, 1.0))
     local = cv2.blur(white, (41, 41))
     return ((white > local + 25) & (fm > 0)).astype(np.uint8) * 255
 
