@@ -61,10 +61,11 @@ def clahe(card, clip=2.0, tiles=8):
 
 
 def binarize(card, block=41, C=15):
-    """Local threshold (mean of a 41x41 window): dark text stays black on both sides of a shadow."""
+    """Local threshold (mean of a 41x41 window): dark text stays black on both sides of a shadow.
+    A 3x3 median then removes isolated specks (salt-and-pepper, Lecture 2) without eating strokes."""
     g = cv2.cvtColor(card, cv2.COLOR_BGR2GRAY)
-    return cv2.adaptiveThreshold(g, 255, cv2.ADAPTIVE_THRESH_MEAN_C, cv2.THRESH_BINARY, block, C)
-
+    b = cv2.adaptiveThreshold(g, 255, cv2.ADAPTIVE_THRESH_MEAN_C, cv2.THRESH_BINARY, block, C)
+    return cv2.medianBlur(b, 3)
 
 def process(img):
     """All stages; result['stages'] follows STAGES (None after a failed card search)."""
@@ -77,10 +78,17 @@ def process(img):
     return {"ok": True, "corners": corners, "stages": [img, flat, wb, cl, binarize(cl)]}
 
 
-def ocr(img):
+def ocr(img, min_conf=50):
+    """Tesseract, keeping only words it is at least `min_conf` % sure of (drops 'text' read
+    from noise, shadow edges or the photo box), rebuilt line by line."""
     import pytesseract
     rgb = img if img.ndim == 2 else cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
-    return pytesseract.image_to_string(rgb, config="--psm 6")
+    d = pytesseract.image_to_data(rgb, config="--psm 6", output_type=pytesseract.Output.DICT)
+    lines = {}
+    for i, word in enumerate(d["text"]):
+        if word.strip() and float(d["conf"][i]) >= min_conf:
+            lines.setdefault((d["block_num"][i], d["par_num"][i], d["line_num"][i]), []).append(word)
+    return "\n".join(" ".join(ws) for _, ws in sorted(lines.items()))
 
 
 def normalize(s):
