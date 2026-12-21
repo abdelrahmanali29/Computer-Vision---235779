@@ -59,4 +59,38 @@ Full walkthrough: `notebook.ipynb` (Google Colab).
 7. The lane width is known (≈ 3.6 m), so pixels become metres at the bottom row without camera calibration.
 
 **(c) Failure + fix**
-- *Failure (seen in the first run):* with strong smoothing (α =
+- *Failure (seen in the first run):* with strong smoothing (α = 0.3) the drawn lines lagged behind the real ones whenever the car weaved, so the offset and the warning came late. *Fix:* α = 0.6 with a 10-frame hold on missed frames — still about half the jitter of no smoothing, at about 1 cm more offset error.
+- *Failure (OpenCV 5):* `HoughLinesP` returns an (N, 4) array in OpenCV 5 instead of (N, 1, 4), and indexing it crashed. *Fix:* `.reshape(-1, 4)` works with both versions.
+- *Limit:* each lane line is fitted as a straight line, so on the curve clip only 83 % of frames are within 15 px (94 % on straight roads). *Next fix:* fit a 2nd-order polynomial in a bird's-eye view.
+
+## Catalog brief → what was done
+| Brief item | Done |
+|---|---|
+| Canny edges in a region of interest | ✅ blur 5×5 → Canny 50 / 150 → trapezoid ROI |
+| Hough line segments, left / right by slope | ✅ `HoughLinesP` (threshold 20, min length 20, max gap 40), 0.4 < \|slope\| < 5 |
+| Stable lane lines over time | ✅ length-weighted fit + exponential smoothing (α = 0.6, 10-frame hold) |
+| Lane-departure warning | ✅ offset in metres from the 3.6 m lane width, warning above 0.5 m: precision 0.98–1.00, recall 0.97–0.98 |
+| Dashcam video in different conditions | ✅ 4 clips: day, bridge shadows, night, curve (see *Data*) |
+
+## Data
+The 4 clips are **generated** (`src/road.py`): a dashcam view (960×540, 15 fps, 10 s each, 600 frames) of a
+road with 3.6 m lanes, dashed lines (3 m / 6 m), a car weaving ±0.95 m across its lane at 90 km/h and a lead
+car ahead. The four conditions are day, bridge shadows across the road, night (headlights and stronger noise)
+and a curve. Because the car's true offset is known in every frame, line accuracy, offset error and the
+warning are measured exactly. Real dashcam video works with the same command.
+
+## Files
+| File | Role |
+|---|---|
+| `src/lanes.py` | edges, ROI, Hough, slope split, line fit, smoothing, offset and warning |
+| `src/road.py` | dashcam clip generator with ground truth |
+| `detect.py` | command-line tool (`--no-smooth` to compare) |
+| `notebook.ipynb` | Colab walkthrough, evaluation with and without smoothing |
+
+## What I learned
+Smoothing is a trade-off, not a free improvement: too much made the lines lag behind a weaving car, while
+the right amount halved the jitter and raised warning recall. A straight-line model is simple and auditable,
+but it is exactly what fails on curves.
+
+## Built with
+Python · OpenCV · NumPy — CSE381 Computer Vision, MSA University
