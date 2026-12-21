@@ -25,9 +25,12 @@ def lut_gamma(gamma=2.2):
 
 
 def calibrate(imgs, times):
-    """Debevec & Malik: recover the camera's own response curve from the bracket."""
-    resp = cv2.createCalibrateDebevec().process(list(imgs), np.float32(times))   # (256, 1, 3)
-    return resp.reshape(256, 3).astype(np.float32)
+    """Debevec & Malik: recover the camera's own response curve from a STATIC bracket.
+    Each colour channel's curve is only known up to a scale, so the three are aligned at
+    mid-grey (code 128) - otherwise bright areas get a colour cast."""
+    resp = cv2.createCalibrateDebevec().process(list(imgs), np.float32(times)).reshape(256, 3)
+    resp = resp / resp[128] * resp[128].mean()
+    return resp.astype(np.float32)
 
 
 def to_linear(img, lut):
