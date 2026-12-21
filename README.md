@@ -10,9 +10,9 @@ code in `src/`, and a Colab notebook.
 | 01 | [Document & ID Scanner](01-document-scanner) | 1 | Canny, contours, Hough, homography, adaptive threshold | 27/30 corners within 20 px (median 1.6 px) | ✅ done |
 | 02 | [Bubble-Sheet Exam Grader](02-bubble-sheet-grader) | 1 | homography, adaptive threshold, contours | 398/400 answers read correctly (99.5%), 0 false flags | ✅ done |
 | 03 | [Egyptian Coin Counter & Sorter](03-coin-counter) | 1 | reference card scale, HoughCircles, HSV colour check | exact total on 15/15 photos, 165/165 coins sorted (size only: 70%) | ✅ done |
-|04 | Ring-Road Lane Detector | 1 | Canny, ROI mask, HoughLinesP, temporal smoothing | – | planned |
-| 05 | Sports Court Line Detector & Top-Down View | 1 | colour mask, Hough, homography | – | planned |
-| 06 | Landmark & Campus Panorama Stitcher | 1 | SIFT/ORB, ratio test, RANSAC, blending | – | planned |
+| 04 | [Ring-Road Lane Detector](04-lane-detector) | 1 | Canny, trapezoid ROI, HoughLinesP, slope split, temporal smoothing | lines correct in 83–94% of frames, departure-warning recall 0.97–0.98 | ✅ done |
+| 05 | [Sports Court Line Detector & Top-Down View](05-court-line-detector) | 1 | HSV segmentation, HoughLines, template matching, homography | court matched 12/12, corner error 0.48 px, players within 3.3 cm | ✅ done |
+| 06 | Landmark & Campus Panorama Stitcher | 1 | SIFT/ORB, ratio test, RANSAC, multi-band blending | – | in progress |
 | 07 | Multi-Exposure HDR Fusion | 2 | linearization, weighted merge, tone mapping | – | planned |
 | 08 | ID & Luggage-Tag Rectifier | 2 | homography, white balance, CLAHE, OCR | – | planned |
 | 09 | Fruit & Produce Sizer | 2 | camera calibration, segmentation, metric measurement | – | planned |
