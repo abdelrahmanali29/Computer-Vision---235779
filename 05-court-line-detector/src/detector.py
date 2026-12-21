@@ -11,7 +11,7 @@ import numpy as np
 from src import court as C
 
 S_FLOOR = 60     # floor paint is saturated
-S_LINE = 100     # white lines are unsaturated (even under a warm lamp)
+MIN_FIT = 0.6    # accept a match only if >= 60 % of template points land on white pixels
 FONT = cv2.FONT_HERSHEY_SIMPLEX
 
 
@@ -40,15 +40,16 @@ def floor_mask(hsv):
 
 
 def line_mask(img):
-    """White line pixels: low saturation and brighter than the local average, on the floor."""
+    """White line pixels: the DARKEST channel is clearly brighter than its local average.
+    White is bright in B, G and R; floor paint is dark in at least one. Unlike saturation,
+    this survives JPEG chroma subsampling and coloured light."""
     hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
     fm = floor_mask(hsv)
     if fm is None:
         return None
-    s, v = hsv[..., 1], hsv[..., 2].astype(np.float32)
-    local = cv2.blur(v, (41, 41))
-    white = (s < S_LINE) & (v > 0.5 * local) & (v > 25) & (fm > 0)
-    return white.astype(np.uint8) * 255
+    white = img.min(axis=2).astype(np.float32)
+    local = cv2.blur(white, (41, 41))
+    return ((white > local + 25) & (fm > 0)).astype(np.uint8) * 255
 
 
 def _same(l1, l2, dr=12.0, dt=np.deg2rad(3)):
@@ -168,9 +169,10 @@ def detect_court(img):
             halfway = True
             break
 
-    out.update(ok=True, H=H, corners=src, halfway=halfway,
+        score = fit_score(mask, H)
+        out.update(ok=score >= MIN_FIT, H=H, corners=src, halfway=halfway,
                lines={"near": near_t, "far": far_t, "left": left_g, "right": right_g},
-               score=fit_score(mask, H))
+               score=score)
     return out
 
 
