@@ -16,8 +16,7 @@ code in `src/`, and a Colab notebook.
 | 07 | [Multi-Exposure HDR Fusion](07-hdr-fusion) | 2 | Debevec response, weighted merge, ghost removal, Reinhard tone-mapping | 125,000:1 scene merged to 0.03–0.06 stops error; ghost error cut 5× | ✅ done |
 | 08 | [Pilgrim ID & Luggage-Tag Rectifier](08-id-tag-rectifier) | 2 | homography, white balance, CLAHE, local threshold, Tesseract OCR | 16/16 cards rectified; OCR error 0.48 → 0.175, names read 31% → 88% | ✅ done |
 | 09 | [Fruit & Produce Sizer](09-fruit-sizer) | 2 | chessboard calibration, solvePnP, Otsu segmentation, plane back-projection | calibration RMS 0.09 px; 61/61 fruits sized to 1.3 mm (2.0 %) mean error; ripeness 20/20 | ✅ done |
-| 10 | Crop Leaf-Disease Classifier | 3 | kNN baseline, MobileNetV2 transfer learning | – | planned |
-
+| 10 | [Crop Leaf-Disease Classifier](10-leaf-disease-classifier) | 3 | colour/texture features + kNN, MobileNetV2 transfer learning, Gradio | MobileNetV2 92.5% vs kNN 79.2% on 596 test leaves (+13.3 points) | ✅ done |
 ## Repo rules followed
 README per project · exact versions in `requirements.txt` · `.gitignore` (no datasets/caches) ·
 ≥ 2 code files per project · MIT license · no keys, passwords or personal data (ID images are redacted).
