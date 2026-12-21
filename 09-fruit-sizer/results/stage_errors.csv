@@ -1,0 +1,5 @@
+stage,mean |error| mm,mean error % (L / W),mean |error| %,max |error| %,L and W within 2 mm
+card homography,3.34,+5.4 / +4.1,4.97,18.7,25 %
+table plane,6.81,+11.5 / +9.1,10.29,28.3,0 %
++ mid-height plane,1.98,+3.6 / +1.4,3.07,19.2,46 %
++ tilt correction (full),1.27,-2.2 / -1.6,1.98,14.3,59 %

@@ -1,0 +1,4 @@
+angle,n,mean_abs_pct,worst_pct
+0-15 deg,8,1.51,4.12
+15-25 deg,31,1.6,4.56
+25-45 deg,22,2.7,14.26

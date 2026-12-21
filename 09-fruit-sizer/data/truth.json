@@ -1,0 +1,677 @@
+{
+ "camera": {
+  "K": [
+   [
+    1100.0,
+    0.0,
+    640.0
+   ],
+   [
+    0.0,
+    1100.0,
+    480.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "dist": [
+   -0.1,
+   0.02,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "board": {
+  "inner_corners": [
+   9,
+   6
+  ],
+  "square_mm": 25.0
+ },
+ "card": {
+  "inner_corners": [
+   5,
+   4
+  ],
+  "square_mm": 20.0
+ },
+ "scenes": {
+  "produce_01": {
+   "camera_height_mm": 424.84,
+   "tilt_deg": 17.95,
+   "fruits": [
+    {
+     "kind": "kiwi",
+     "stage": null,
+     "x_mm": -172.35,
+     "y_mm": 106.54,
+     "length_mm": 73.75,
+     "width_mm": 62.31,
+     "height_mm": 59.2
+    },
+    {
+     "kind": "orange",
+     "stage": null,
+     "x_mm": -29.18,
+     "y_mm": -114.79,
+     "length_mm": 76.9,
+     "width_mm": 76.04,
+     "height_mm": 72.24
+    },
+    {
+     "kind": "apple",
+     "stage": null,
+     "x_mm": -122.7,
+     "y_mm": -24.34,
+     "length_mm": 82.13,
+     "width_mm": 79.25,
+     "height_mm": 69.74
+    },
+    {
+     "kind": "lemon",
+     "stage": null,
+     "x_mm": -49.27,
+     "y_mm": 123.57,
+     "length_mm": 78.09,
+     "width_mm": 61.42,
+     "height_mm": 61.42
+    }
+   ]
+  },
+  "produce_02": {
+   "camera_height_mm": 434.13,
+   "tilt_deg": 2.37,
+   "fruits": [
+    {
+     "kind": "lemon",
+     "stage": null,
+     "x_mm": -175.76,
+     "y_mm": 40.43,
+     "length_mm": 74.12,
+     "width_mm": 56.96,
+     "height_mm": 56.96
+    },
+    {
+     "kind": "kiwi",
+     "stage": null,
+     "x_mm": -140.94,
+     "y_mm": -62.38,
+     "length_mm": 67.52,
+     "width_mm": 53.18,
+     "height_mm": 50.53
+    },
+    {
+     "kind": "apple",
+     "stage": null,
+     "x_mm": 170.04,
+     "y_mm": 115.84,
+     "length_mm": 78.47,
+     "width_mm": 77.1,
+     "height_mm": 67.85
+    }
+   ]
+  },
+  "produce_03": {
+   "camera_height_mm": 451.3,
+   "tilt_deg": 0.5,
+   "fruits": [
+    {
+     "kind": "orange",
+     "stage": null,
+     "x_mm": -44.07,
+     "y_mm": -114.75,
+     "length_mm": 82.6,
+     "width_mm": 81.4,
+     "height_mm": 77.33
+    },
+    {
+     "kind": "apple",
+     "stage": null,
+     "x_mm": -67.6,
+     "y_mm": 13.54,
+     "length_mm": 75.19,
+     "width_mm": 73.85,
+     "height_mm": 64.99
+    },
+    {
+     "kind": "kiwi",
+     "stage": null,
+     "x_mm": -143.65,
+     "y_mm": -48.77,
+     "length_mm": 70.11,
+     "width_mm": 58.28,
+     "height_mm": 55.36
+    },
+    {
+     "kind": "lemon",
+     "stage": null,
+     "x_mm": -123.85,
+     "y_mm": 94.23,
+     "length_mm": 69.79,
+     "width_mm": 55.5,
+     "height_mm": 55.5
+    },
+    {
+     "kind": "lime",
+     "stage": null,
+     "x_mm": -14.62,
+     "y_mm": 110.63,
+     "length_mm": 57.71,
+     "width_mm": 55.85,
+     "height_mm": 54.17
+    }
+   ]
+  },
+  "produce_04": {
+   "camera_height_mm": 457.97,
+   "tilt_deg": 11.26,
+   "fruits": [
+    {
+     "kind": "apple",
+     "stage": null,
+     "x_mm": -171.38,
+     "y_mm": 29.59,
+     "length_mm": 78.99,
+     "width_mm": 78.23,
+     "height_mm": 68.84
+    },
+    {
+     "kind": "kiwi",
+     "stage": null,
+     "x_mm": 115.1,
+     "y_mm": 113.35,
+     "length_mm": 72.06,
+     "width_mm": 60.09,
+     "height_mm": 57.08
+    },
+    {
+     "kind": "lime",
+     "stage": null,
+     "x_mm": -165.64,
+     "y_mm": -70.56,
+     "length_mm": 48.35,
+     "width_mm": 46.63,
+     "height_mm": 45.24
+    },
+    {
+     "kind": "orange",
+     "stage": null,
+     "x_mm": 123.55,
+     "y_mm": -125.64,
+     "length_mm": 71.22,
+     "width_mm": 70.3,
+     "height_mm": 66.78
+    },
+    {
+     "kind": "lemon",
+     "stage": null,
+     "x_mm": -154.53,
+     "y_mm": 128.57,
+     "length_mm": 73.73,
+     "width_mm": 54.05,
+     "height_mm": 54.05
+    }
+   ]
+  },
+  "produce_05": {
+   "camera_height_mm": 455.54,
+   "tilt_deg": 2.14,
+   "fruits": [
+    {
+     "kind": "lemon",
+     "stage": null,
+     "x_mm": -129.97,
+     "y_mm": 2.78,
+     "length_mm": 71.34,
+     "width_mm": 54.88,
+     "height_mm": 54.88
+    },
+    {
+     "kind": "apple",
+     "stage": null,
+     "x_mm": -108.76,
+     "y_mm": 106.85,
+     "length_mm": 84.82,
+     "width_mm": 84.22,
+     "height_mm": 74.11
+    },
+    {
+     "kind": "lime",
+     "stage": null,
+     "x_mm": -7.82,
+     "y_mm": -23.83,
+     "length_mm": 51.59,
+     "width_mm": 50.03,
+     "height_mm": 48.53
+    }
+   ]
+  },
+  "produce_06": {
+   "camera_height_mm": 441.78,
+   "tilt_deg": 4.29,
+   "fruits": [
+    {
+     "kind": "kiwi",
+     "stage": null,
+     "x_mm": -88.7,
+     "y_mm": 22.2,
+     "length_mm": 60.51,
+     "width_mm": 49.91,
+     "height_mm": 47.41
+    },
+    {
+     "kind": "lemon",
+     "stage": null,
+     "x_mm": 22.34,
+     "y_mm": 124.03,
+     "length_mm": 77.67,
+     "width_mm": 57.62,
+     "height_mm": 57.62
+    },
+    {
+     "kind": "lime",
+     "stage": null,
+     "x_mm": 187.13,
+     "y_mm": 86.39,
+     "length_mm": 56.6,
+     "width_mm": 53.85,
+     "height_mm": 52.23
+    },
+    {
+     "kind": "orange",
+     "stage": null,
+     "x_mm": -133.57,
+     "y_mm": -51.2,
+     "length_mm": 70.29,
+     "width_mm": 67.54,
+     "height_mm": 64.17
+    },
+    {
+     "kind": "apple",
+     "stage": null,
+     "x_mm": -91.17,
+     "y_mm": 113.99,
+     "length_mm": 72.16,
+     "width_mm": 67.27,
+     "height_mm": 59.2
+    }
+   ]
+  },
+  "produce_07": {
+   "camera_height_mm": 460.05,
+   "tilt_deg": 10.13,
+   "fruits": [
+    {
+     "kind": "orange",
+     "stage": null,
+     "x_mm": -154.91,
+     "y_mm": -0.22,
+     "length_mm": 78.5,
+     "width_mm": 76.28,
+     "height_mm": 72.47
+    },
+    {
+     "kind": "lime",
+     "stage": null,
+     "x_mm": -160.14,
+     "y_mm": -103.65,
+     "length_mm": 48.16,
+     "width_mm": 45.96,
+     "height_mm": 44.58
+    },
+    {
+     "kind": "apple",
+     "stage": null,
+     "x_mm": 145.93,
+     "y_mm": -111.66,
+     "length_mm": 84.32,
+     "width_mm": 80.71,
+     "height_mm": 71.02
+    },
+    {
+     "kind": "kiwi",
+     "stage": null,
+     "x_mm": -192.97,
+     "y_mm": 95.4,
+     "length_mm": 69.8,
+     "width_mm": 59.27,
+     "height_mm": 56.3
+    }
+   ]
+  },
+  "produce_08": {
+   "camera_height_mm": 463.57,
+   "tilt_deg": 10.12,
+   "fruits": [
+    {
+     "kind": "lime",
+     "stage": null,
+     "x_mm": -50.7,
+     "y_mm": -121.41,
+     "length_mm": 45.69,
+     "width_mm": 43.62,
+     "height_mm": 42.31
+    },
+    {
+     "kind": "orange",
+     "stage": null,
+     "x_mm": -89.48,
+     "y_mm": 104.5,
+     "length_mm": 73.68,
+     "width_mm": 73.6,
+     "height_mm": 69.92
+    },
+    {
+     "kind": "lemon",
+     "stage": null,
+     "x_mm": -68.93,
+     "y_mm": 11.56,
+     "length_mm": 75.82,
+     "width_mm": 56.75,
+     "height_mm": 56.75
+    },
+    {
+     "kind": "apple",
+     "stage": null,
+     "x_mm": -157.8,
+     "y_mm": -114.15,
+     "length_mm": 77.75,
+     "width_mm": 74.78,
+     "height_mm": 65.81
+    },
+    {
+     "kind": "kiwi",
+     "stage": null,
+     "x_mm": -196.69,
+     "y_mm": 62.47,
+     "length_mm": 67.05,
+     "width_mm": 56.19,
+     "height_mm": 53.38
+    }
+   ]
+  },
+  "produce_09": {
+   "camera_height_mm": 470.98,
+   "tilt_deg": 12.58,
+   "fruits": [
+    {
+     "kind": "lemon",
+     "stage": null,
+     "x_mm": 163.19,
+     "y_mm": 117.1,
+     "length_mm": 78.45,
+     "width_mm": 56.85,
+     "height_mm": 56.85
+    },
+    {
+     "kind": "kiwi",
+     "stage": null,
+     "x_mm": 111.12,
+     "y_mm": -48.55,
+     "length_mm": 71.38,
+     "width_mm": 60.0,
+     "height_mm": 57.0
+    },
+    {
+     "kind": "lime",
+     "stage": null,
+     "x_mm": 179.96,
+     "y_mm": -101.49,
+     "length_mm": 51.1,
+     "width_mm": 49.88,
+     "height_mm": 48.39
+    }
+   ]
+  },
+  "produce_10": {
+   "camera_height_mm": 479.86,
+   "tilt_deg": 5.47,
+   "fruits": [
+    {
+     "kind": "apple",
+     "stage": null,
+     "x_mm": -174.57,
+     "y_mm": 19.67,
+     "length_mm": 82.66,
+     "width_mm": 81.86,
+     "height_mm": 72.04
+    },
+    {
+     "kind": "lemon",
+     "stage": null,
+     "x_mm": -98.13,
+     "y_mm": -131.56,
+     "length_mm": 73.13,
+     "width_mm": 57.45,
+     "height_mm": 57.45
+    },
+    {
+     "kind": "orange",
+     "stage": null,
+     "x_mm": 187.23,
+     "y_mm": 75.69,
+     "length_mm": 83.84,
+     "width_mm": 83.15,
+     "height_mm": 78.99
+    },
+    {
+     "kind": "lime",
+     "stage": null,
+     "x_mm": -170.67,
+     "y_mm": 149.95,
+     "length_mm": 45.3,
+     "width_mm": 44.97,
+     "height_mm": 43.62
+    }
+   ]
+  },
+  "tomato_01": {
+   "camera_height_mm": 425.77,
+   "tilt_deg": 3.49,
+   "fruits": [
+    {
+     "kind": "tomato",
+     "stage": "green",
+     "x_mm": 145.04,
+     "y_mm": 65.27,
+     "length_mm": 64.67,
+     "width_mm": 62.94,
+     "height_mm": 53.5
+    },
+    {
+     "kind": "tomato",
+     "stage": "turning",
+     "x_mm": 179.85,
+     "y_mm": -30.16,
+     "length_mm": 62.98,
+     "width_mm": 60.55,
+     "height_mm": 51.47
+    },
+    {
+     "kind": "tomato",
+     "stage": "red",
+     "x_mm": 158.16,
+     "y_mm": -131.81,
+     "length_mm": 53.76,
+     "width_mm": 51.74,
+     "height_mm": 43.98
+    },
+    {
+     "kind": "tomato",
+     "stage": "turning",
+     "x_mm": 122.9,
+     "y_mm": 139.69,
+     "length_mm": 50.16,
+     "width_mm": 49.3,
+     "height_mm": 41.91
+    },
+    {
+     "kind": "tomato",
+     "stage": "turning",
+     "x_mm": 35.49,
+     "y_mm": 130.76,
+     "length_mm": 50.08,
+     "width_mm": 48.34,
+     "height_mm": 41.09
+    }
+   ]
+  },
+  "tomato_02": {
+   "camera_height_mm": 404.66,
+   "tilt_deg": 10.28,
+   "fruits": [
+    {
+     "kind": "tomato",
+     "stage": "green",
+     "x_mm": -101.19,
+     "y_mm": 53.8,
+     "length_mm": 56.72,
+     "width_mm": 55.89,
+     "height_mm": 47.5
+    },
+    {
+     "kind": "tomato",
+     "stage": "turning",
+     "x_mm": -11.41,
+     "y_mm": 119.92,
+     "length_mm": 58.93,
+     "width_mm": 58.1,
+     "height_mm": 49.38
+    },
+    {
+     "kind": "tomato",
+     "stage": "red",
+     "x_mm": -152.98,
+     "y_mm": -76.59,
+     "length_mm": 69.06,
+     "width_mm": 68.77,
+     "height_mm": 58.46
+    },
+    {
+     "kind": "tomato",
+     "stage": "red",
+     "x_mm": -71.9,
+     "y_mm": -28.27,
+     "length_mm": 75.67,
+     "width_mm": 72.25,
+     "height_mm": 61.41
+    },
+    {
+     "kind": "tomato",
+     "stage": "turning",
+     "x_mm": 129.24,
+     "y_mm": 110.67,
+     "length_mm": 72.62,
+     "width_mm": 71.14,
+     "height_mm": 60.47
+    }
+   ]
+  },
+  "tomato_03": {
+   "camera_height_mm": 424.88,
+   "tilt_deg": 17.7,
+   "fruits": [
+    {
+     "kind": "tomato",
+     "stage": "green",
+     "x_mm": 130.99,
+     "y_mm": 77.85,
+     "length_mm": 59.83,
+     "width_mm": 58.2,
+     "height_mm": 49.47
+    },
+    {
+     "kind": "tomato",
+     "stage": "turning",
+     "x_mm": -167.33,
+     "y_mm": 162.24,
+     "length_mm": 51.67,
+     "width_mm": 49.16,
+     "height_mm": 41.79
+    },
+    {
+     "kind": "tomato",
+     "stage": "red",
+     "x_mm": 59.86,
+     "y_mm": -74.32,
+     "length_mm": 54.14,
+     "width_mm": 52.72,
+     "height_mm": 44.81
+    },
+    {
+     "kind": "tomato",
+     "stage": "turning",
+     "x_mm": 163.59,
+     "y_mm": -43.45,
+     "length_mm": 75.98,
+     "width_mm": 73.82,
+     "height_mm": 62.74
+    },
+    {
+     "kind": "tomato",
+     "stage": "green",
+     "x_mm": 173.21,
+     "y_mm": -139.61,
+     "length_mm": 59.93,
+     "width_mm": 58.07,
+     "height_mm": 49.36
+    }
+   ]
+  },
+  "tomato_04": {
+   "camera_height_mm": 461.77,
+   "tilt_deg": 18.23,
+   "fruits": [
+    {
+     "kind": "tomato",
+     "stage": "green",
+     "x_mm": 164.8,
+     "y_mm": 78.19,
+     "length_mm": 65.65,
+     "width_mm": 63.26,
+     "height_mm": 53.77
+    },
+    {
+     "kind": "tomato",
+     "stage": "turning",
+     "x_mm": 163.43,
+     "y_mm": -91.37,
+     "length_mm": 78.34,
+     "width_mm": 75.26,
+     "height_mm": 63.97
+    },
+    {
+     "kind": "tomato",
+     "stage": "red",
+     "x_mm": 34.43,
+     "y_mm": -89.62,
+     "length_mm": 75.45,
+     "width_mm": 74.1,
+     "height_mm": 62.99
+    },
+    {
+     "kind": "tomato",
+     "stage": "green",
+     "x_mm": 71.56,
+     "y_mm": 19.77,
+     "length_mm": 52.51,
+     "width_mm": 50.55,
+     "height_mm": 42.96
+    },
+    {
+     "kind": "tomato",
+     "stage": "turning",
+     "x_mm": -12.5,
+     "y_mm": 103.06,
+     "length_mm": 57.47,
+     "width_mm": 56.69,
+     "height_mm": 48.19
+    }
+   ]
+  }
+ }
+}
