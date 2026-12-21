@@ -1,16 +1,14 @@
 """Sports-court line detector + top-down tactical view (CSE381 Project 5).
 
-photo -> floor region (HSV) -> white-line mask -> HoughLines -> robust line refit
--> two families (touchlines / cross lines) -> match to the template
-(outermost = boundary, a line at X = 20 m = halfway) -> homography image -> metres
--> top-down warp + player positions
+photo -> floor region (dominant hue) -> white-line mask (darkest channel) -> HoughLines
+-> robust line refit -> pick lines by support (touchlines / goal lines / halfway)
+-> match to the template -> homography image -> metres -> top-down warp + player positions
 """
 import cv2
 import numpy as np
 
 from src import court as C
 
-S_FLOOR = 60     # floor paint is saturated
 MIN_FIT = 0.6    # accept a match only if >= 60 % of template points land on white pixels
 FONT = cv2.FONT_HERSHEY_SIMPLEX
 
@@ -97,6 +95,7 @@ def intersect(a, b):
 
 
 def _dedupe(lines, key, tol=15.0):
+    """Keep the first line at each position (lines are already sorted by support)."""
     kept = []
     for L in lines:
         if all(abs(key(L) - key(k)) > tol for k in kept):
@@ -117,8 +116,9 @@ def fit_score(mask, H):
 
 
 def detect_court(img):
-    """Full pipeline. Returns H (image px -> court metres) and the 4 image corners."""
-    out = {"ok": False}
+    """Full pipeline. Returns H (image px -> court metres), the 4 image corners,
+    and 'stage' = where it stopped if it failed."""
+    out = {"ok": False, "stage": "floor"}
     mask = line_mask(img)
     if mask is None:
         return out
@@ -126,88 +126,51 @@ def detect_court(img):
     ys, xs = np.nonzero(mask)
     xs, ys = xs.astype(np.float64), ys.astype(np.float64)
     lines = hough_lines(mask)
-    out.update(mask=mask, hough=lines)
+    out.update(mask=mask, hough=lines, stage="lines")
 
     horiz, cross = [], []
     for rho, th in lines:
         L = refine(xs, ys, rho, th)
         support = int((np.abs(xs * L[0] + ys * L[1] - L[2]) < 1.5).sum())   # white pixels ON the line
         (horiz if abs(th - np.pi / 2) < np.deg2rad(25) else cross).append((support, L))
-    by_support = lambda pairs: [L for _, L in sorted(pairs, key=lambda p: -p[0])]
-    horiz = [L for L in by_support(horiz) if abs(L[1]) > 1e-6]
-    ypos = lambda L: (L[2] - L[0] * w / 2) / L[1]          # y where the line crosses the centre column
-    horiz = _dedupe(horiz, ypos)
-    if len(horiz) < 2:
-        return out
-    near_t, far_t = sorted(horiz[:2], key=ypos, reverse=True)   # the 2 longest = the touchlines
 
-    y_mid = (ypos(near_t) + ypos(far_t)) / 2
-    cross = [L for L in by_support(cross) if abs(L[0]) > 1e-6]
-    xpos = lambda L: (L[2] - L[1] * y_mid) / L[0]          # x where the line crosses the middle row
-    cross = _dedupe(cross, xpos)
-    if len(cross) < 2:
+    def by_support(pairs):
+        return [L for _, L in sorted(pairs, key=lambda p: -p[0])]
+
+    def ypos(L):      # y where the line crosses the centre column
+        return (L[2] - L[0] * w / 2) / L[1]
+
+    horiz = _dedupe([L for L in by_support(horiz) if abs(L[1]) > 1e-6], ypos)
+    if len(horiz) < 2:
+        out["stage"] = "touchlines"
         return out
-    main = sorted(cross[:3], key=xpos)                     # the 3 longest = goal lines (+ halfway)
+    near_t, far_t = sorted(horiz[:2], key=ypos, reverse=True)     # the 2 longest = the touchlines
+    y_mid = (ypos(near_t) + ypos(far_t)) / 2
+
+    def xpos(L):      # x where the line crosses the middle row
+        return (L[2] - L[1] * y_mid) / L[0]
+
+    cross = _dedupe([L for L in by_support(cross) if abs(L[0]) > 1e-6], xpos)
+    if len(cross) < 2:
+        out["stage"] = "goal lines"
+        return out
+    main = sorted(cross[:3], key=xpos)                             # the 3 longest = goal lines (+ halfway)
     left_g, right_g = main[0], main[-1]
 
     corners = [intersect(near_t, left_g), intersect(near_t, right_g),
                intersect(far_t, right_g), intersect(far_t, left_g)]
     if any(c is None for c in corners):
+        out["stage"] = "corners"
         return out
     src = np.float32(corners)
     H = cv2.getPerspectiveTransform(src, C.CORNERS)
 
     halfway = False
-    for L in cross:                                         # template check for the halfway line
+    for L in cross:                                                # template check for the halfway line
         if L is left_g or L is right_g:
             continue
         p1, p2 = intersect(near_t, L), intersect(far_t, L)
         if p1 is None or p2 is None:
             continue
         m = C.transform([p1, p2], H)
-        if np.all(np.abs(m[:, 0] - C.LENGTH / 2) < 2.0):
-            src6 = np.vstack([src, [p1, p2]]).astype(np.float32)
-            dst6 = np.vstack([C.CORNERS, [[C.LENGTH / 2, 0], [C.LENGTH / 2, C.WIDTH]]]).astype(np.float32)
-            H, _ = cv2.findHomography(src6, dst6, 0)       # least squares on 6 points
-            halfway = True
-            break
-
-        score = fit_score(mask, H)
-        out.update(ok=score >= MIN_FIT, H=H, corners=src, halfway=halfway,
-               lines={"near": near_t, "far": far_t, "left": left_g, "right": right_g},
-               score=score)
-    return out
-
-
-def top_down(img, H):
-    """Warp the photo onto the tactical diagram grid (template drawn in magenta to check)."""
-    w, h = C.diagram_size()
-    view = cv2.warpPerspective(img, C.diagram_matrix() @ H, (w, h))
-    return C.draw(view, C.diagram_matrix(), (255, 0, 255), 1)
-
-
-def to_court(H, pts_px):
-    """Image pixels (e.g. clicked foot points) -> court metres."""
-    return C.transform(pts_px, H)
-
-
-def tactical(positions_m, teams=None):
-    img = C.blank_diagram()
-    colours = {"A": (40, 40, 200), "B": (30, 200, 235)}
-    for i, (u, v) in enumerate(C.transform(positions_m, C.diagram_matrix())):
-        col = colours.get(teams[i] if teams else None, (255, 255, 255))
-        cv2.circle(img, (int(u), int(v)), 8, col, -1)
-        cv2.circle(img, (int(u), int(v)), 8, (0, 0, 0), 1)
-    return img
-
-
-def annotate(img, res):
-    out = img.copy()
-    if not res.get("ok"):
-        cv2.putText(out, "court not found", (20, 40), FONT, 1.0, (0, 0, 255), 2)
-        return out
-    C.draw(out, np.linalg.inv(res["H"]), (255, 0, 255), 2)
-    for c in res["corners"]:
-        cv2.circle(out, (int(c[0]), int(c[1])), 7, (0, 255, 255), -1)
-    cv2.putText(out, f"template fit {100 * res['score']:.0f}%", (20, 40), FONT, 1.0, (255, 255, 255), 2)
-    return out
+        if np.all(np.abs(m[:, 0] - C.LENGTH / 2)
