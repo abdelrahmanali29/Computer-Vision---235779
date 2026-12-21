@@ -61,7 +61,8 @@ def size_of(xy):
 
 
 def tilt_correct(xy, pose, height):
-    """An oblique view stretches the outline along the viewing direction by 1/cos(theta); undo it."""
+    """Seen at angle theta, a fruit of half-height h has half-extent sqrt(r^2 + h^2 tan^2 theta)
+    along the viewing direction (r = its true half-size there). Shrink that extent back to r."""
     (cx, cy), _, _ = cv2.minAreaRect(np.asarray(xy, np.float32))
     c, C = np.array([cx, cy]), pose["C"]
     hv = c - C[:2]
@@ -69,10 +70,12 @@ def tilt_correct(xy, pose, height):
     if dh < 1e-6:
         return xy
     u = hv / dh
-    dz = abs(C[2] - pose["up"] * height)
-    cos_t = dz / np.hypot(dh, dz)
+    tan_t = dh / abs(C[2] - pose["up"] * height)
     along = (xy - c) @ u
-    return xy - np.outer(along * (1 - cos_t), u)
+    mid = (along.max() + along.min()) / 2
+    m = (along.max() - along.min()) / 2
+    k = np.sqrt(max(1 - (height * tan_t / m) ** 2, 0.25))
+    return xy - np.outer((along - mid) * (1 - k), u)
 
 
 def measure(contour, K, dist, pose, stage=STAGES[-1], iters=3):
