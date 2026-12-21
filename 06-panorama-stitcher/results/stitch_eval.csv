@@ -1,0 +1,7 @@
+series,method,ok,order_correct,images_used,mean_err_px,max_err_px,pano,time_s,reason
+campus,sift,True,True,3/3,2.56,4.19,2949x1064,1.2,
+campus,orb,True,True,3/3,5.67,7.1,3035x1096,0.97,
+facade,sift,False,,,,,,,no overlapping pair
+facade,orb,False,,,,,,,no overlapping pair
+sweep,sift,True,True,5/5,0.34,0.8,3895x1377,2.62,
+sweep,orb,True,True,5/5,4.2,9.51,3962x1394,2.53,
