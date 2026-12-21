@@ -179,3 +179,43 @@ def detect_court(img):
             H, _ = cv2.findHomography(src6, dst6, 0)               # least squares on 6 points
             halfway = True
             break
+            
+    score = fit_score(mask, H)
+    out.update(ok=score >= MIN_FIT, stage="done" if score >= MIN_FIT else "low template fit",
+               H=H, corners=src, halfway=halfway, score=score,
+               lines={"near": near_t, "far": far_t, "left": left_g, "right": right_g})
+    return out
+
+
+def top_down(img, H):
+    """Warp the photo onto the tactical diagram grid (template drawn in magenta to check)."""
+    w, h = C.diagram_size()
+    view = cv2.warpPerspective(img, C.diagram_matrix() @ H, (w, h))
+    return C.draw(view, C.diagram_matrix(), (255, 0, 255), 1)
+
+
+def to_court(H, pts_px):
+    """Image pixels (e.g. clicked foot points) -> court metres."""
+    return C.transform(pts_px, H)
+
+
+def tactical(positions_m, teams=None):
+    img = C.blank_diagram()
+    colours = {"A": (40, 40, 200), "B": (30, 200, 235)}
+    for i, (u, v) in enumerate(C.transform(positions_m, C.diagram_matrix())):
+        col = colours.get(teams[i] if teams else None, (255, 255, 255))
+        cv2.circle(img, (int(u), int(v)), 8, col, -1)
+        cv2.circle(img, (int(u), int(v)), 8, (0, 0, 0), 1)
+    return img
+
+
+def annotate(img, res):
+    out = img.copy()
+    if not res.get("ok"):
+        cv2.putText(out, f"court not found ({res.get('stage')})", (20, 40), FONT, 1.0, (0, 0, 255), 2)
+        return out
+    C.draw(out, np.linalg.inv(res["H"]), (255, 0, 255), 2)
+    for c in res["corners"]:
+        cv2.circle(out, (int(c[0]), int(c[1])), 7, (0, 255, 255), -1)
+    cv2.putText(out, f"template fit {100 * res['score']:.0f}%", (20, 40), FONT, 1.0, (255, 255, 255), 2)
+    return out
