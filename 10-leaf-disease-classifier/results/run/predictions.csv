@@ -1,0 +1,11 @@
+image,mobilenetv2,confidence,knn
+bacterial_spot.jpg,bacterial spot,1.0,bacterial spot
+early_blight.jpg,early blight,0.957,early blight
+healthy.jpg,healthy,0.999,healthy
+late_blight.jpg,late blight,0.974,late blight
+leaf_mold.jpg,leaf mold,1.0,leaf mold
+mosaic_virus.jpg,mosaic virus,0.702,mosaic virus
+septoria_spot.jpg,leaf mold,0.872,early blight
+spider_mites.jpg,target spot,0.568,spider mites
+target_spot.jpg,target spot,0.741,bacterial spot
+yellow_leaf_curl.jpg,yellow leaf curl,0.999,yellow leaf curl
