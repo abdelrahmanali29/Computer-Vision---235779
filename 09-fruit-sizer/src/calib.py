@@ -25,7 +25,7 @@ def find_corners(img, pattern):
     return corners.reshape(-1, 2)
 
 
-def calibrate(images, pattern=(9, 6), square=25.0):
+def calibrate(images, pattern=(9, 6), square=25.0, flags=cv2.CALIB_FIX_K3):
     """images: list of (name, BGR image). Returns K, distortion, RMS and the error of each view."""
     objp = grid(pattern, square)
     obj, pts, names = [], [], []
