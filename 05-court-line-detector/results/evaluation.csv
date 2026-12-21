@@ -1,0 +1,13 @@
+photo,floor,light,found,corner_err_px,corner_max_px,halfway,fit_score,player_err_med_m,player_err_max_m
+court_01,blue,none,True,0.48,0.82,True,0.998,0.058,0.067
+court_02,green,none,True,0.66,0.92,True,0.996,0.037,0.064
+court_03,orange,none,True,0.37,0.47,True,0.993,0.031,0.043
+court_04,blue,uneven,True,0.54,1.19,True,0.988,0.033,0.058
+court_05,green,uneven,True,0.4,0.57,True,0.996,0.022,0.024
+court_06,orange,uneven,True,0.4,0.49,True,0.995,0.028,0.033
+court_07,blue,warm,True,0.44,0.55,True,1.0,0.034,0.041
+court_08,green,warm,True,0.6,0.91,True,0.995,0.033,0.055
+court_09,orange,warm,True,0.38,0.56,True,0.915,0.01,0.034
+court_10,blue,dim,True,0.37,0.57,True,1.0,0.038,0.052
+court_11,green,dim,True,0.43,0.87,True,0.994,0.035,0.076
+court_12,orange,dim,True,0.68,1.21,True,0.991,0.038,0.053
