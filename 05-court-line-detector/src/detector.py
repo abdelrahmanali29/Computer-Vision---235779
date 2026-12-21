@@ -59,7 +59,7 @@ def _same(l1, l2, dr=12.0, dt=np.deg2rad(3)):
     return abs(abs(t1 - t2) - np.pi) < dt and abs(r1 + r2) < dr
 
 
-def hough_lines(mask, max_lines=30):
+def hough_lines(mask, max_lines=60):
     """(rho, theta) lines, strongest first, near-duplicates merged."""
     w = mask.shape[1]
     raw = cv2.HoughLines(mask, 1, np.pi / 360, int(0.05 * w))
@@ -131,21 +131,24 @@ def detect_court(img):
     horiz, cross = [], []
     for rho, th in lines:
         L = refine(xs, ys, rho, th)
-        (horiz if abs(th - np.pi / 2) < np.deg2rad(25) else cross).append(L)
-    horiz = [L for L in horiz if abs(L[1]) > 1e-6]
+        support = int((np.abs(xs * L[0] + ys * L[1] - L[2]) < 1.5).sum())   # white pixels ON the line
+        (horiz if abs(th - np.pi / 2) < np.deg2rad(25) else cross).append((support, L))
+    by_support = lambda pairs: [L for _, L in sorted(pairs, key=lambda p: -p[0])]
+    horiz = [L for L in by_support(horiz) if abs(L[1]) > 1e-6]
     ypos = lambda L: (L[2] - L[0] * w / 2) / L[1]          # y where the line crosses the centre column
     horiz = _dedupe(horiz, ypos)
     if len(horiz) < 2:
         return out
-    near_t, far_t = max(horiz, key=ypos), min(horiz, key=ypos)
+    near_t, far_t = sorted(horiz[:2], key=ypos, reverse=True)   # the 2 longest = the touchlines
 
     y_mid = (ypos(near_t) + ypos(far_t)) / 2
-    cross = [L for L in cross if abs(L[0]) > 1e-6]
+    cross = [L for L in by_support(cross) if abs(L[0]) > 1e-6]
     xpos = lambda L: (L[2] - L[1] * y_mid) / L[0]          # x where the line crosses the middle row
     cross = _dedupe(cross, xpos)
     if len(cross) < 2:
         return out
-    left_g, right_g = min(cross, key=xpos), max(cross, key=xpos)
+    main = sorted(cross[:3], key=xpos)                     # the 3 longest = goal lines (+ halfway)
+    left_g, right_g = main[0], main[-1]
 
     corners = [intersect(near_t, left_g), intersect(near_t, right_g),
                intersect(far_t, right_g), intersect(far_t, left_g)]
