@@ -172,5 +172,10 @@ def detect_court(img):
         p1, p2 = intersect(near_t, L), intersect(far_t, L)
         if p1 is None or p2 is None:
             continue
-        m = C.transform([p1, p2], H)
-        if np.all(np.abs(m[:, 0] - C.LENGTH / 2)
+               m = C.transform([p1, p2], H)
+        if np.all(np.abs(m[:, 0] - C.LENGTH / 2) < 2.0):
+            src6 = np.vstack([src, [p1, p2]]).astype(np.float32)
+            dst6 = np.vstack([C.CORNERS, [[C.LENGTH / 2, 0], [C.LENGTH / 2, C.WIDTH]]]).astype(np.float32)
+            H, _ = cv2.findHomography(src6, dst6, 0)               # least squares on 6 points
+            halfway = True
+            break
