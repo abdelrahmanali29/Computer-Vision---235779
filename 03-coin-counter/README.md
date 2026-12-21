@@ -74,4 +74,32 @@ Full walkthrough: `notebook.ipynb` (Google Colab).
 | Brief item | Done |
 |---|---|
 | Gaussian blur → HoughCircles | ✅ `detect_coins` |
-| Radius-based binning calibrated against a reference object in frame | ✅ card → px/mm → diameter in mm (`find_card`, `refine_radius`); scale error 0.35–0.70
+| Radius-based binning calibrated against a reference object in frame | ✅ card → px/mm → diameter in mm (`find_card`, `refine_radius`): mean diameter error 0.49 mm |
+| Count the coins and report the total value | ✅ exact total on 15/15 photos, 165/165 coins found, 0 false detections |
+| Photos of mixed coins with a reference object | ✅ 15 photos, 5 lighting conditions, 3 with touching coins (see *Data*) |
+| Extra (beyond the brief): colour check | ✅ silver / gold / two-tone from saturation: 100 % vs 70.3 % with size only |
+
+## Data
+The 15 photos are **generated** (`src/synth.py`): 5–15 Egyptian coins per photo (25 PT, 50 PT, 1 EGP and the
+new 21 mm 1 EGP, at their real diameters and metal colours, with reeded rims, numerals and soft shadows) on a
+dark surface, photographed from above at a random scale of 6.0–7.5 px/mm (camera height), with a bank-size
+card rotated up to ±20°. Lighting cycles through normal, uneven, a tungsten lamp, a hard shadow and dim; the
+last 3 photos have coins touching edge to edge. Because every coin's position, size and type are known,
+counting and sorting are measured exactly. Real photos work with the same command.
+
+## Files
+| File | Role |
+|---|---|
+| `src/coins.py` | coin specifications (diameter, metal, value) and card size |
+| `src/counter.py` | card detection, white balance / exposure, HoughCircles, radius refinement, colour check, denomination |
+| `src/synth.py` | coin-photo generator with ground truth |
+| `count.py` | command-line tool |
+| `notebook.ipynb` | Colab walkthrough, evaluation, size-only ablation |
+
+## What I learned
+A measurement problem needs a scale in the photo: with only 2 mm between coin sizes, the card's px/mm mattered
+more than any detector setting. Size alone was not enough either — the new 21 mm pound is the same size as 25
+piastres, so colour had to decide (70.3 % → 100 %).
+
+## Built with
+Python · OpenCV · NumPy — CSE381 Computer Vision, MSA University
